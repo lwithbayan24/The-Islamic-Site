@@ -1,1 +1,141 @@
 
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063f32"><title>The Islamic Site 2.0</title>
+<style>
+:root{--bg:#071d19;--panel:#10352d;--gold:#e8c875;--text:#f6f4e9;--muted:#b8c9bf;--line:#2b594b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#16483a,#071d19 55%,#04120f);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{text-align:center;padding:25px 15px;background:#08271f;border-bottom:1px solid var(--line)}.brand{font-size:clamp(25px,5vw,38px);font-weight:800;color:var(--gold)}.muted{color:var(--muted)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#071d19ed;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit}button{border:1px solid #477461;background:#164438;color:var(--text);border-radius:12px;padding:10px 14px;cursor:pointer}button:hover,.tab.active{background:var(--gold);color:#14251e}
+main{max-width:1050px;margin:22px auto;padding:0 14px 45px}.view{display:none}.view.active{display:block}.card{background:linear-gradient(145deg,#123b30,#0c2b24);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+h2{color:var(--gold);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.big{font-size:clamp(28px,6vw,42px);font-weight:800;color:var(--gold)}.clock{font-variant-numeric:tabular-nums}.prayer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-top:12px}
+.prayer{padding:12px;border-radius:13px;background:#0a281f;border:1px solid var(--line)}.prayer strong{display:block;color:var(--gold);margin-bottom:5px}.prayer span{font-size:20px;font-weight:700}
+label{display:block;margin:10px 0 5px;color:var(--muted)}select,input{width:100%;padding:11px;border-radius:10px;border:1px solid #477461;background:#071d19;color:var(--text)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.row>div{flex:1;min-width:180px}.status{padding:10px;border-radius:10px;background:#0a281f;color:var(--muted);margin-top:10px}.error{color:#ffb5a8}
+.center{text-align:center}.count{font-size:clamp(58px,13vw,90px);font-weight:800;color:var(--gold);margin:12px}.tap{width:min(220px,68vw);height:min(220px,68vw);border-radius:50%;font-size:24px;font-weight:800;background:radial-gradient(circle at 35% 30%,#f1d995,#c69b43);color:#15271e;border:8px solid #f6e7b5}
+.progress{height:10px;background:#061711;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}.small{font-size:13px}footer{text-align:center;color:var(--muted);padding:22px;border-top:1px solid var(--line)}
+.dua-ar{font-family:"Noto Naskh Arabic",serif;font-size:clamp(24px,4vw,32px);line-height:1.9;text-align:right;color:var(--gold);padding:12px 0}
+.table-wrap{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:520px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--gold);background:#0a281f}tr:nth-child(even) td{background:#0a281f}
+.compass-dial{width:190px;height:190px;border:3px solid var(--gold);border-radius:50%;margin:18px auto;position:relative;background:radial-gradient(circle,#164438,#071d19);box-shadow:0 0 24px #e8c87522}
+.compass-n{position:absolute;top:8px;left:0;right:0;color:var(--gold);font-weight:800}
+.compass-needle{position:absolute;width:4px;height:72px;background:linear-gradient(to top,#d9d9d9 50%,#e8c875 50%);left:calc(50% - 2px);top:23px;transform-origin:50% 72px;transform:rotate(0deg);border-radius:4px}
+.compass-center{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--gold);left:calc(50% - 6.5px);top:calc(50% - 6.5px);border:2px solid #fff}
+@media(max-width:520px){nav{justify-content:flex-start;flex-wrap:nowrap;overflow:auto}.tab{white-space:nowrap}}
+</style></head>
+<body>
+<header><div class="brand">☾ The Islamic Site 2.0</div><div class="muted">ইবাদত, সময়সূচি ও দৈনন্দিন স্মরণ — এক জায়গায়</div></header>
+<nav>
+<button class="tab active" data-view="dashboard">ড্যাশবোর্ড</button><button class="tab" data-view="prayer">নামাজের সময়</button><button class="tab" data-view="tasbih">Advanced Tasbih</button><button class="tab" data-view="ramadan">রমজান</button><button class="tab" data-view="qibla">কিবলা</button><button class="tab" data-view="duas">দৈনিক দোয়া</button>
+</nav>
+<main>
+<section id="dashboard" class="view active">
+<div class="card hero"><div><div class="muted" id="todayDate">তারিখ লোড হচ্ছে…</div><div class="big clock" id="liveClock">--:--:--</div><div class="muted" id="hijriDate">হিজরি তারিখ লোড হচ্ছে…</div></div><div><div class="muted">পরবর্তী নামাজ</div><div class="big" id="nextPrayer">—</div><div id="countdown" class="clock">সময় হিসাব হচ্ছে…</div></div></div>
+<div class="grid"><div class="card"><h2>📍 অবস্থান</h2><div id="locationText">ঢাকা (ডিফল্ট)</div><p class="muted small" id="locationModeText">স্বয়ংক্রিয় অবস্থান চেষ্টা করা হবে</p><button id="refreshLocation">GPS অবস্থান আপডেট</button></div><div class="card"><h2>📿 তাসবিহ</h2><p class="muted">দৈনিক যিকিরের গণনা ও লক্ষ্য।</p><button class="jump" data-view="tasbih">তাসবিহ খুলুন</button></div><div class="card"><h2>🌙 রমজান</h2><p class="muted">সাহরি শেষ ও ইফতারের সময় দেখুন।</p><button class="jump" data-view="ramadan">রমজান বিভাগ</button></div></div>
+<div class="card"><h2>আজকের নামাজের সময়</h2><div id="dashboardPrayer" class="prayer-list">সময় লোড হচ্ছে…</div><div id="dashboardNotice" class="status">ইন্টারনেট সংযোগ প্রয়োজন।</div></div>
+</section>
+<section id="prayer" class="view"><div class="card"><h2>নামাজের সময়সূচি</h2><p class="muted">GPS অথবা শহর নির্বাচন করুন। বাংলাদেশে Karachi calculation method এবং Hanafi Asr school ডিফল্ট।</p><div class="row"><div><label for="locationChoice">অবস্থান</label><select id="locationChoice"><option value="auto">স্বয়ংক্রিয় GPS</option><option value="Dhaka">ঢাকা</option><option value="Chattogram">চট্টগ্রাম</option><option value="Sylhet">সিলেট</option><option value="Rajshahi">রাজশাহী</option><option value="Khulna">খুলনা</option><option value="Barishal">বরিশাল</option><option value="Rangpur">রংপুর</option><option value="Mymensingh">ময়মনসিংহ</option></select></div><div><button id="loadPrayer" style="width:100%">সময় আপডেট করুন</button></div></div><div id="prayerStatus" class="status">সময় আনা হচ্ছে…</div><div id="prayerGrid" class="prayer-list"></div><p class="small muted">গণনাভিত্তিক সময় স্থানীয় মসজিদ/ইসলামিক কর্তৃপক্ষের সময়ের সঙ্গে কয়েক মিনিট ভিন্ন হতে পারে। স্থানীয় নির্ভরযোগ্য সময়সূচির সঙ্গে মিলিয়ে নিন।</p></div></section>
+<section id="tasbih" class="view"><div class="grid"><div class="card"><h2>Advanced Tasbih</h2><label for="dhikr">যিকির নির্বাচন</label><select id="dhikr"><option>সুবহানাল্লাহ</option><option>আলহামদুলিল্লাহ</option><option>আল্লাহু আকবার</option><option>আস্তাগফিরুল্লাহ</option><option>লা ইলাহা ইল্লাল্লাহ</option><option>দরুদ শরিফ</option></select><label for="target">লক্ষ্যমাত্রা</label><select id="target"><option value="33">৩৩ বার</option><option value="100" selected>১০০ বার</option><option value="custom">কাস্টম সংখ্যা</option></select><label for="customTarget">কাস্টম লক্ষ্য</label><input id="customTarget" type="number" min="1" max="100000" value="100"><div class="center"><div class="count" id="tasbihCount">0</div><button class="tap" id="tapButton">তাসবিহ</button><p class="muted" id="tasbihProgress">লক্ষ্য: ১০০</p><div class="progress"><span id="tasbihBar"></span></div></div><div class="row"><button id="undoTap">এক ধাপ পিছনে</button><button id="resetTap">রিসেট</button></div><div class="status" id="tasbihMessage">গণনা এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে।</div></div><div class="card"><h2>আজকের হিসাব</h2><div class="big" id="todayTotal">0</div><div class="muted">আজ মোট গণনা</div><p class="muted">যিকির নির্বাচন করে লক্ষ্য নির্ধারণ করুন। ভুল হলে এক ধাপ পিছনে যেতে পারবেন।</p></div></div></section>
+<section id="ramadan" class="view"><div class="card"><h2>🌙 Ramadan Section</h2><p class="muted">নির্বাচিত অবস্থান অনুযায়ী সাহরি শেষ (Fajr) ও ইফতারের (Maghrib) সময়। রমজান না হলেও আজকের সময় দেখাবে।</p><div class="grid"><div class="card"><div class="muted">সাহরি শেষ / Fajr</div><div class="big" id="sehriTime">--:--</div></div><div class="card"><div class="muted">ইফতার / Maghrib</div><div class="big" id="iftarTime">--:--</div></div></div><div class="status" id="ramadanStatus">নামাজের সময় লোড হলে এখানে দেখাবে।</div>
+<div class="card"><h2>২০২৭ সালের রমজান ক্যালেন্ডার — বাংলাদেশের ৮ বিভাগ</h2><p class="muted">বিভাগ নির্বাচন করে ঐ বিভাগের সাহরি শেষ (Fajr) ও ইফতারের (Maghrib) সময় দেখুন। সময়গুলো Karachi calculation method ও Hanafi Asr school অনুযায়ী গণনা করা হবে।</p>
+<div class="row"><div><label for="ramadanDivision">বিভাগ নির্বাচন</label><select id="ramadanDivision"><option value="Dhaka">ঢাকা</option><option value="Chattogram">চট্টগ্রাম</option><option value="Sylhet">সিলেট</option><option value="Rajshahi">রাজশাহী</option><option value="Khulna">খুলনা</option><option value="Barishal">বরিশাল</option><option value="Rangpur">রংপুর</option><option value="Mymensingh">ময়মনসিংহ</option></select></div><div><button id="loadRamadanCalendar" style="width:100%">ক্যালেন্ডার দেখুন</button></div></div>
+<div class="status" id="calendarStatus">বিভাগ নির্বাচন করে ক্যালেন্ডার লোড করুন।</div><div class="table-wrap"><table id="ramadanTable"><thead><tr><th>রমজান</th><th>তারিখ</th><th>বার</th><th>সাহরি শেষ</th><th>ইফতার</th></tr></thead><tbody></tbody></table></div>
+<p class="small muted">গুরুত্বপূর্ণ: ২০২৭ সালের রমজান শুরুর তারিখ চাঁদ দেখার ওপর নির্ভরশীল। এই ক্যালেন্ডার জ্যোতির্বৈজ্ঞানিক হিজরি ক্যালেন্ডার ও গণনাভিত্তিক সময়ের আনুমানিক ফল; স্থানীয় ইসলামিক ফাউন্ডেশন/চাঁদ দেখা কমিটির ঘোষণার সঙ্গে মিলিয়ে নেবেন।</p></div><p class="small muted">সাহরির শেষ সময় হিসেবে Fajr দেখানো হয়েছে। স্থানীয় রোজার ক্যালেন্ডারের সঙ্গে মিলিয়ে নিন।</p></div><div class="card"><h2>রমজানের প্রস্তুতি</h2><ul class="muted"><li>সেহরি ও ইফতারের সময় স্থানীয়ভাবে যাচাই করুন।</li><li>ইবাদত ও দোয়ার জন্য নিয়মিত সময় রাখুন।</li><li>স্বাস্থ্য ও সামর্থ্য অনুযায়ী বিশ্রাম নিন।</li></ul></div></section>
+<section id="duas" class="view">
+<div class="card"><h2>🤲 দৈনিক আমল ও দোয়া</h2><p class="muted">প্রতিদিনের জীবনে পড়ার জন্য কয়েকটি সংক্ষিপ্ত দোয়া। আরবি, উচ্চারণ ও বাংলা অর্থ একসঙ্গে দেওয়া হয়েছে।</p>
+<div class="grid">
+<div class="card"><h3>ঘুম থেকে ওঠার দোয়া</h3><div class="dua-ar" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</div><p><b>উচ্চারণ:</b> আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা‘দা মা আমাতানা ওয়া ইলাইহিন নুশূর।</p><p class="muted"><b>অর্থ:</b> সব প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন; আর তাঁর কাছেই পুনরুত্থান।</p></div>
+<div class="card"><h3>খাবার শুরু করার দোয়া</h3><div class="dua-ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ</div><p><b>উচ্চারণ:</b> বিসমিল্লাহ।</p><p class="muted"><b>অর্থ:</b> আল্লাহর নামে শুরু করছি।</p></div>
+<div class="card"><h3>খাবার শেষে দোয়া</h3><div class="dua-ar" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ</div><p><b>উচ্চারণ:</b> আলহামদু লিল্লাহিল্লাযী আত‘আমানী হাযা ওয়া রাযাকানীহি মিন গাইরি হাওলিম মিননী ওয়া লা কুওয়াহ।</p><p class="muted"><b>অর্থ:</b> সব প্রশংসা আল্লাহর, যিনি আমাকে এ খাবার খাইয়েছেন এবং আমার কোনো শক্তি-সামর্থ্য ছাড়াই তা দিয়েছেন।</p></div>
+<div class="card"><h3>ঘর থেকে বের হওয়ার দোয়া</h3><div class="dua-ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div><p><b>উচ্চারণ:</b> বিসমিল্লাহি, তাওয়াক্কালতু ‘আলাল্লাহি, ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ।</p><p class="muted"><b>অর্থ:</b> আল্লাহর নামে বের হলাম, আল্লাহর ওপর ভরসা করলাম; আল্লাহর সাহায্য ছাড়া কোনো শক্তি বা সামর্থ্য নেই।</p></div>
+<div class="card"><h3>জ্ঞান বৃদ্ধির দোয়া</h3><div class="dua-ar" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</div><p><b>উচ্চারণ:</b> রাব্বি যিদনী ‘ইলমা।</p><p class="muted"><b>অর্থ:</b> হে আমার রব, আমার জ্ঞান বৃদ্ধি করে দিন।</p></div>
+<div class="card"><h3>ক্ষমা প্রার্থনা</h3><div class="dua-ar" lang="ar" dir="rtl">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</div><p><b>উচ্চারণ:</b> আস্তাগফিরুল্লাহা ওয়া আতূবু ইলাইহি।</p><p class="muted"><b>অর্থ:</b> আমি আল্লাহর কাছে ক্ষমা চাই এবং তাঁর কাছেই তওবা করি।</p></div>
+</div><p class="small muted">দোয়ার উচ্চারণ বাংলা হরফে আনুমানিক; শুদ্ধ তিলাওয়াতের জন্য আরবি দেখে শেখা উত্তম।</p></div>
+</section>
+<section id="qibla" class="view"><div class="card center"><h2>🧭 কিবলার দিক</h2><p class="muted">ডিভাইসের কম্পাস সেন্সর সমর্থন করলে দিক নির্দেশ করবে। ফোন সমতল রেখে ধীরে ঘোরান।</p><div class="compass-dial" aria-label="কিবলার কম্পাস"><div class="compass-n">N</div><div class="compass-needle" id="compassNeedle"></div><div class="compass-center"></div></div><div class="big" id="qiblaAngle">—°</div><div class="status" id="compassStatus">এই ব্রাউজারে কম্পাস সেন্সর পাওয়া যাচ্ছে কি না পরীক্ষা করা হচ্ছে।</div><button id="compassStart">কম্পাস চালু করুন</button><p class="small muted">কম্পাসের নির্ভুলতা ডিভাইসের সেন্সর ও ক্যালিব্রেশনের ওপর নির্ভর করে।</p></div></section>
+</main><footer>The Islamic Site 2.0 · ফ্রি ওয়েব অ্যাপ</footer>
+<script>
+const cities={Dhaka:{name:"ঢাকা",lat:23.8103,lon:90.4125},Chattogram:{name:"চট্টগ্রাম",lat:22.3569,lon:91.7832},Sylhet:{name:"সিলেট",lat:24.8949,lon:91.8687},Rajshahi:{name:"রাজশাহী",lat:24.3745,lon:88.6042},Khulna:{name:"খুলনা",lat:22.8456,lon:89.5403},Barishal:{name:"বরিশাল",lat:22.701,lon:90.3535},Rangpur:{name:"রংপুর",lat:25.7439,lon:89.2752},Mymensingh:{name:"ময়মনসিংহ",lat:24.7471,lon:90.4203}};
+const $=id=>document.getElementById(id);let place={...cities.Dhaka,key:"Dhaka"},timings=null,history=[],count=0,totalToday=0,prayerDate="";
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===id))}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function dateDDMMYYYY(){let d=new Date();return `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`}
+function clean(t){return (t||"").split(" ")[0].slice(0,5)}
+function clock(){let d=new Date();$("liveClock").textContent=new Intl.DateTimeFormat("bn-BD",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(d);$("todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(d)}
+const prayerNames=[["Fajr","ফজর"],["Sunrise","সূর্যোদয়"],["Dhuhr","যোহর"],["Asr","আসর"],["Maghrib","মাগরিব"],["Isha","ইশা"]];
+function renderTimes(){if(!timings)return;let html=prayerNames.map(([k,n])=>`<div class="prayer"><strong>${n}</strong><span>${clean(timings[k])}</span></div>`).join("");$("prayerGrid").innerHTML=html;$("dashboardPrayer").innerHTML=html;$("sehriTime").textContent=clean(timings.Fajr);$("iftarTime").textContent=clean(timings.Maghrib);$("ramadanStatus").textContent=`${place.name} অনুযায়ী আজকের Fajr ও Maghrib সময়।`;$("dashboardNotice").textContent=`অবস্থান: ${place.name} · Karachi method · Hanafi Asr`;$("prayerStatus").textContent=`${place.name} এর সময়সূচি আপডেট হয়েছে (${prayerDate})`;$("hijriDate").textContent=timings._hijri||"হিজরি তারিখ পাওয়া যায়নি";updateNext()}
+async function fetchTimes(){ $("prayerStatus").textContent="সময় আনা হচ্ছে…";try{let tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Dhaka";let url=`https://api.aladhan.com/v1/timings/${dateDDMMYYYY()}?latitude=${encodeURIComponent(place.lat)}&longitude=${encodeURIComponent(place.lon)}&method=1&school=1&timezonestring=${encodeURIComponent(tz)}`;let r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let j=await r.json();if(j.code!==200||!j.data?.timings)throw Error("No timings");timings=j.data.timings;prayerDate=j.data.date?.readable||dateDDMMYYYY();let h=j.data.date?.hijri;timings._hijri=h?`হিজরি: ${h.date} · ${h.month?.en||""}`:"";renderTimes()}catch(e){$("prayerStatus").innerHTML='<span class="error">সময় আনা যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।</span>';$("dashboardNotice").textContent="সময় পাওয়া যায়নি — পরে আবার চেষ্টা করুন।";$("ramadanStatus").textContent="সময় লোড হয়নি।"}}
+function setPlace(p,mode){place=p;$("locationText").textContent=p.name;$("locationModeText").textContent=mode;$("locationChoice").value=p.key||"auto";fetchTimes()}
+function gps(){if(!navigator.geolocation){$("locationModeText").textContent="GPS নেই; শহর নির্বাচন করুন।";return} $("locationModeText").textContent="GPS অবস্থান নেওয়া হচ্ছে…";navigator.geolocation.getCurrentPosition(pos=>setPlace({name:"আপনার GPS অবস্থান",lat:pos.coords.latitude,lon:pos.coords.longitude,key:"auto"},"GPS থেকে স্বয়ংক্রিয় অবস্থান"),()=>setPlace({...cities.Dhaka,key:"Dhaka"},"GPS অনুমতি পাওয়া যায়নি; Dhaka ডিফল্ট"),{enableHighAccuracy:true,timeout:10000,maximumAge:300000})}
+$("locationChoice").addEventListener("change",e=>e.target.value==="auto"?gps():setPlace({...cities[e.target.value],key:e.target.value},"ম্যানুয়ালি নির্বাচিত শহর"));$("refreshLocation").onclick=gps;$("loadPrayer").onclick=fetchTimes;
+function updateNext(){if(!timings)return;let now=new Date(),next=null;for(let [k,n] of [["Fajr","ফজর"],["Dhuhr","যোহর"],["Asr","আসর"],["Maghrib","মাগরিব"],["Isha","ইশা"]]){let [h,m]=clean(timings[k]).split(":").map(Number),d=new Date();d.setHours(h,m,0,0);if(d>now){next={n,d};break}}if(!next){let [h,m]=clean(timings.Fajr).split(":").map(Number),d=new Date();d.setDate(d.getDate()+1);d.setHours(h,m,0,0);next={n:"ফজর",d}}$("nextPrayer").textContent=next.n;let ms=next.d-now,hh=Math.floor(ms/3600000),mm=Math.floor(ms%3600000/60000),ss=Math.floor(ms%60000/1000);$("countdown").textContent=`আর ${hh} ঘণ্টা ${mm} মিনিট ${ss} সেকেন্ড`}
+let dayKey=new Date().toISOString().slice(0,10);try{count=Number(localStorage.getItem("tis_count")||0);totalToday=Number(localStorage.getItem("tis_total_"+dayKey)||0)}catch(e){}
+function goal(){return $("target").value==="custom"?Math.max(1,Number($("customTarget").value)||1):Number($("target").value)}
+function updateTasbih(){$("tasbihCount").textContent=count.toLocaleString("bn-BD");$("todayTotal").textContent=totalToday.toLocaleString("bn-BD");let g=goal();$("tasbihProgress").textContent=`লক্ষ্য: ${g.toLocaleString("bn-BD")} · ${Math.min(100,Math.round(count/g*100))}%`;$("tasbihBar").style.width=Math.min(100,count/g*100)+"%"}
+$("tapButton").onclick=()=>{history.push(count);count++;totalToday++;try{localStorage.setItem("tis_count",count);localStorage.setItem("tis_total_"+dayKey,totalToday)}catch(e){}$("tasbihMessage").textContent=count>=goal()?"আলহামদুলিল্লাহ! লক্ষ্য পূরণ হয়েছে।":"গণনা সংরক্ষিত হয়েছে।";updateTasbih()};
+$("undoTap").onclick=()=>{if(count>0){count--;totalToday=Math.max(0,totalToday-1);try{localStorage.setItem("tis_count",count);localStorage.setItem("tis_total_"+dayKey,totalToday)}catch(e){}updateTasbih()}};
+$("resetTap").onclick=()=>{count=0;try{localStorage.setItem("tis_count",0)}catch(e){}$("tasbihMessage").textContent="বর্তমান গণনা রিসেট হয়েছে।";updateTasbih()};
+$("target").onchange=updateTasbih;$("customTarget").oninput=updateTasbih;$("dhikr").onchange=()=>$("tasbihMessage").textContent="যিকির: "+$("dhikr").value;
+let qiblaBearing=null,compassListener=null,compassActive=false;
+async function loadQibla(){try{let r=await fetch(`https://api.aladhan.com/v1/qibla/${place.lat}/${place.lon}`);if(!r.ok)throw Error("HTTP");let j=await r.json();qiblaBearing=Number(j.data.direction);$("qiblaAngle").textContent=Math.round(qiblaBearing)+"°";$("compassStatus").textContent="উত্তর দিক থেকে কিবলার বিয়ারিং। সেন্সর চালু করলে ফোনের তুলনায় দিক দেখাবে।"}catch(e){$("compassStatus").textContent="কিবলার দিক আনা যায়নি; ইন্টারনেট সংযোগ পরীক্ষা করুন।"}}
+function onOrientation(ev){
+ let h=null;
+ if(typeof ev.webkitCompassHeading==="number") h=ev.webkitCompassHeading;
+ else if(typeof ev.alpha==="number"){
+   h=360-ev.alpha;
+   const screenAngle=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(window.orientation||0);
+   h=(h+screenAngle+360)%360;
+ }
+ if(h!==null&&qiblaBearing!==null){
+   const relative=(qiblaBearing-h+360)%360;
+   $("qiblaAngle").textContent=Math.round(relative)+"°";
+   $("compassNeedle").style.transform=`rotate(${relative}deg)`;
+   $("compassStatus").textContent="কম্পাস চালু আছে। ফোন সমতল রেখে ধীরে ঘোরান।";
+ }
+}
+$("compassStart").onclick=async()=>{
+ try{
+   if(!("DeviceOrientationEvent" in window)){throw Error("unsupported")}
+   if(typeof DeviceOrientationEvent.requestPermission==="function"){
+     const permission=await DeviceOrientationEvent.requestPermission();
+     if(permission!=="granted")throw Error("denied");
+   }
+   if(compassListener){window.removeEventListener("deviceorientation",compassListener);window.removeEventListener("deviceorientationabsolute",compassListener)}
+   compassListener=onOrientation;
+   window.addEventListener("deviceorientation",compassListener,true);
+   window.addEventListener("deviceorientationabsolute",compassListener,true);
+   compassActive=true;
+   $("compassStatus").textContent="সেন্সরের তথ্যের অপেক্ষায়… ফোনের Settings-এ motion/orientation permission চালু রাখুন।";
+   setTimeout(()=>{if(compassActive&&$("compassStatus").textContent.startsWith("সেন্সরের তথ্য"))$("compassStatus").textContent="সেন্সর ডেটা পাওয়া যাচ্ছে না। এই ডিভাইস/ব্রাউজারে কম্পাস নাও থাকতে পারে; GPS দিয়ে কিবলার বিয়ারিং দেখা যাবে।"},3500);
+ }catch(e){$("compassStatus").textContent=e.message==="denied"?"কম্পাস ব্যবহারের অনুমতি দেওয়া হয়নি। ব্রাউজার permission Allow করুন।":"এই ডিভাইস/ব্রাউজারে কম্পাস সেন্সর সমর্থিত নয়। ফোনের Chrome-এ HTTPS লিংক দিয়ে চেষ্টা করুন।"}
+};
+const ramadanDivision=$("ramadanDivision");
+async function loadRamadanCalendar(){
+ const key=ramadanDivision.value, city=cities[key], tbody=$("ramadanTable").querySelector("tbody");
+ tbody.innerHTML="";$("calendarStatus").textContent=city.name+" বিভাগের ২০২৭ সালের রমজানের সময় আনা হচ্ছে…";
+ try{
+   const months=[2,3], all=[];
+   for(const month of months){
+     const url=`https://api.aladhan.com/v1/calendar/2027/${month}?latitude=${city.lat}&longitude=${city.lon}&method=1&school=1&timezonestring=Asia%2FDhaka`;
+     const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);
+     const json=await response.json();if(json.code!==200)throw Error("API");
+     all.push(...json.data);
+   }
+   const days=all.filter(d=>Number(d.date?.hijri?.month?.number)===9);
+   if(!days.length)throw Error("রমজানের তারিখ পাওয়া যায়নি");
+   tbody.innerHTML=days.map((d,i)=>{
+     const date=d.date.gregorian, weekday=date.weekday?.bn||date.weekday?.en||"";
+     const bnDate=date.day+" "+(date.month?.en||"")+" "+date.year;
+     const dayNo=d.date.hijri.day;
+     return `<tr><td>${dayNo} রমজান</td><td>${bnDate}</td><td>${weekday}</td><td>${clean(d.timings.Fajr)}</td><td>${clean(d.timings.Maghrib)}</td></tr>`;
+   }).join("");
+   $("calendarStatus").textContent=`${city.name} বিভাগ · ${days.length} দিনের গণনাভিত্তিক সময়সূচি লোড হয়েছে।`;
+ }catch(e){$("calendarStatus").textContent="ক্যালেন্ডার লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"; }
+}
+$("loadRamadanCalendar").onclick=loadRamadanCalendar;
+ramadanDivision.addEventListener("change",loadRamadanCalendar);
+clock();updateTasbih();setInterval(()=>{clock();updateNext()},1000);fetchTimes();gps();loadQibla();
+</script></body></html>
